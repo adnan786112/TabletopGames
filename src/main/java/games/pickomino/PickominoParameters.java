@@ -20,11 +20,13 @@ public class PickominoParameters extends AbstractParameters {
     }
 
     public PickominoParameters(){
+        super();
         computeMaxScore();
     }
 
     private PickominoParameters(PickominoParameters parameters){
         // save computation time from computeMaxScore()
+        super();
     }
 
     @Override

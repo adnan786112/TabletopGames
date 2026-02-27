@@ -3,8 +3,10 @@ package games.jaipurskeleton.actions;
 import core.AbstractGameState;
 import core.actions.AbstractAction;
 import core.components.Component;
+import core.components.Deck;
 import games.jaipurskeleton.JaipurGameState;
 import games.jaipurskeleton.components.JaipurCard;
+import games.jaipurskeleton.components.JaipurToken;
 
 import java.util.Objects;
 
@@ -44,7 +46,38 @@ public class SellCards extends AbstractAction {
         JaipurGameState jgs = (JaipurGameState) gs;
         int currentPlayer = gs.getCurrentPlayer();
 
-        // TODO: Follow lab 1 instructions (Section 3.1) to fill in this method here.
+        // Step 1: Remove the cards being sold from the player's hand
+        jgs.getPlayerHands().get(currentPlayer).get(goodType).decrement(howMany);
+
+        // Step 2: Give the player good tokens (as many as cards sold, if available),
+        // store them in the player's score tracker, increment good tokens tiebreaker counter,
+        // and track if the pile was empty before drawing.
+        Deck<JaipurToken> goodTokens = jgs.getGoodTokens().get(goodType);
+        boolean empty = goodTokens.getSize() == 0;
+        if (!empty) {
+            for (int i = 0; i < howMany; i++) {
+                if (goodTokens.getSize() > 0) {
+                    JaipurToken token = goodTokens.draw();
+                    jgs.getPlayerScores().get(currentPlayer).increment(token.tokenValue);
+                    jgs.getPlayerNGoodTokens().get(currentPlayer).increment();
+                }
+            }
+        }
+
+        // Step 3: Track if this sale emptied a good token pile (used by round end condition)
+        if (!empty && goodTokens.getSize() == 0) {
+            jgs.getnGoodTokensSold().increment();
+        }
+
+        // Step 4: Award a bonus token if applicable
+        if (jgs.getBonusTokens().containsKey(howMany)) {
+            Deck<JaipurToken> bonusTokens = jgs.getBonusTokens().get(howMany);
+            if (bonusTokens.getSize() > 0) {
+                JaipurToken token = bonusTokens.draw();
+                jgs.getPlayerScores().get(currentPlayer).increment(token.tokenValue);
+                jgs.getPlayerNBonusTokens().get(currentPlayer).increment();
+            }
+        }
 
         return true;
     }
@@ -63,8 +96,7 @@ public class SellCards extends AbstractAction {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof SellCards)) return false;
-        SellCards sellCards = (SellCards) o;
+        if (!(o instanceof SellCards sellCards)) return false;
         return howMany == sellCards.howMany && goodType == sellCards.goodType;
     }
 

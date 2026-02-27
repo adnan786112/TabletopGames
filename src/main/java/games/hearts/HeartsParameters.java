@@ -2,10 +2,7 @@ package games.hearts;
 
 import core.AbstractGameState;
 import core.AbstractParameters;
-import core.Game;
 import core.components.FrenchCard;
-import evaluation.optimisation.TunableParameters;
-import games.GameType;
 
 import java.util.*;
 
@@ -37,6 +34,7 @@ public class HeartsParameters extends AbstractParameters {
     Map<Integer, List<FrenchCard>> cardsToRemove = new HashMap<>();
 
     public HeartsParameters() {
+        super();
         cardsToRemove.put(3, Collections.singletonList(new FrenchCard(FrenchCard.FrenchCardType.Number, FrenchCard.Suite.Diamonds, 2)));
         cardsToRemove.put(4, Collections.emptyList());
         cardsToRemove.put(5, Arrays.asList(new FrenchCard(FrenchCard.FrenchCardType.Number, FrenchCard.Suite.Diamonds, 2),

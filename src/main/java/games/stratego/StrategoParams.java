@@ -3,6 +3,7 @@ package games.stratego;
 import core.AbstractParameters;
 
 public class StrategoParams extends AbstractParameters {
+    private static final long seed = 0;
     public int gridSize = 10;
     public int[] xRestrictedTiles = {2,3,6,7};
     public int[] yRestrictedTiles = {4,5};
@@ -12,6 +13,10 @@ public class StrategoParams extends AbstractParameters {
     public int pieceSetupNBombs = 6;
     public int pieceSetupNFlags = 1;
     public int maxRounds = 1000;
+
+    public StrategoParams() {
+        super();
+    }
 
     public boolean isTileValid(final int x, final int y){
         if ((x>=0 && x<gridSize) && (y>=0 && y<gridSize)){

@@ -2,13 +2,13 @@ package games.chinesecheckers;
 
 import core.AbstractParameters;
 import games.chinesecheckers.components.Peg;
-import gametemplate.GTParameters;
 
 import java.util.*;
 
 public class CCParameters extends AbstractParameters {
 
     public CCParameters() {
+        super();
         setTimeoutRounds(200);
     }
 

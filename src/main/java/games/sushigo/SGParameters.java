@@ -43,6 +43,10 @@ public class SGParameters extends AbstractParameters {
 
     public int nCards = 10;  // for 2 players
 
+    public SGParameters() {
+        super();
+    }
+
     public String getDataPath() { return dataPath; }
 
     @Override

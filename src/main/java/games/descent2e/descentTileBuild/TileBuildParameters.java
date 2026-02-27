@@ -8,6 +8,10 @@ public class TileBuildParameters extends AbstractParameters {
     public int defaultGridSize = 5;
     public int maxGridSize = 50;
 
+    public TileBuildParameters() {
+        super();
+    }
+
     @Override
     protected AbstractParameters _copy() {
         return new TileBuildParameters();

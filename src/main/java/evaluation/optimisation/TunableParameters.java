@@ -40,6 +40,10 @@ public abstract class TunableParameters<T> extends AbstractParameters implements
     Map<String, Object> currentValues = new HashMap<>();
     Map<String, Class<?>> parameterTypes = new HashMap<>();
 
+    public TunableParameters() {
+        super();
+    }
+
     /**
      * Instantiate parameters from a JSON file
      *

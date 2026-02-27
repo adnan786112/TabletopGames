@@ -37,7 +37,7 @@ import static games.jaipurskeleton.components.JaipurCard.GoodType.*;
  */
 public class JaipurGUIManager extends AbstractGUIManager {
 
-    public static HashMap<JaipurCard.GoodType, Color> goodColorMapping = new HashMap<JaipurCard.GoodType, Color>() {{
+    public static HashMap<JaipurCard.GoodType, Color> goodColorMapping = new HashMap<>() {{
         put(Diamonds, (new Color(217, 31, 31)));
         put(Gold, (new Color(232, 173, 57)));
         put(Silver, (new Color(128, 149, 159)));
@@ -45,15 +45,6 @@ public class JaipurGUIManager extends AbstractGUIManager {
         put(Spice, (new Color(106, 203, 69)));
         put(Leather, (new Color(133, 70, 22)));
         put(Camel, new Color(132, 171, 224));
-    }};
-    public static HashMap<JaipurCard.GoodType, Color> soldGoodColorMapping = new HashMap<JaipurCard.GoodType, Color>() {{
-        put(Diamonds, (new Color(246, 198, 198)));
-        put(Gold, (new Color(245, 232, 206)));
-        put(Silver, (new Color(216, 235, 243)));
-        put(Cloth, (new Color(234, 216, 245)));
-        put(Spice, (new Color(224, 246, 216)));
-        put(Leather, (new Color(248, 228, 213)));
-        put(Camel, new Color(223, 233, 246));
     }};
     public static int viewWidth, viewHeight;
     public static int border = 30;

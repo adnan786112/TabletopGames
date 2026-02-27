@@ -16,6 +16,10 @@ import evaluation.optimisation.TunableParameters;
  */
 public class GTParameters extends AbstractParameters {
 
+    public GTParameters(long seed) {
+        super();
+    }
+
     @Override
     protected AbstractParameters _copy() {
         // TODO: deep copy of all variables.

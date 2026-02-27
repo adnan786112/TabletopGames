@@ -49,9 +49,8 @@ public class JaipurToken extends Component {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof JaipurToken)) return false;
+        if (!(o instanceof JaipurToken that)) return false;
         if (!super.equals(o)) return false;
-        JaipurToken that = (JaipurToken) o;
         return tokenValue == that.tokenValue && goodType == that.goodType;
     }
 

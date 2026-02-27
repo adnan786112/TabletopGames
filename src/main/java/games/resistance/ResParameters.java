@@ -17,6 +17,10 @@ public class ResParameters extends AbstractParameters {
 
     public int[] spiesByPlayerCount = {2, 2, 3, 3, 3, 4};
 
+    public ResParameters() {
+        super();
+    }
+
     public int[] playersPerMission(int players) {
         return playersPerMission[players - 5];
     }

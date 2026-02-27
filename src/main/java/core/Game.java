@@ -115,7 +115,9 @@ public class Game {
         if (parameterConfigFile != null) {
             AbstractParameters params = AbstractParameters.createFromFile(gameToPlay, parameterConfigFile);
             game = gameToPlay.createGameInstance(players.size(), seed, params);
-        } else game = gameToPlay.createGameInstance(players.size(), seed);
+        } else {
+            game = gameToPlay.createGameInstance(players.size(), seed);
+        }
 
         if (game == null)
             System.out.println("Error game: " + gameToPlay);
@@ -696,7 +698,7 @@ public class Game {
      * and then run this class.
      */
     public static void main(String[] args) {
-        String gameType = Utils.getArg(args, "game", "Chess");
+        String gameType = Utils.getArg(args, "game", "Jaipur");
         boolean useGUI = Utils.getArg(args, "gui", true);
         int turnPause = Utils.getArg(args, "turnPause", 0);
         long seed = Utils.getArg(args, "seed", System.currentTimeMillis());
@@ -716,7 +718,7 @@ public class Game {
         String gameParams = null;
 
         /* Run! */
-        runOne(GameType.valueOf(gameType), gameParams, players, seed, false, null, useGUI ? ac : null, turnPause);
+        Game game = runOne(GameType.valueOf(gameType), gameParams, players, seed, false, null, useGUI ? ac : null, turnPause);
     }
 
 

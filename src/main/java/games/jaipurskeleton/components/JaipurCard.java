@@ -50,9 +50,8 @@ public class JaipurCard extends Component {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof JaipurCard)) return false;
+        if (!(o instanceof JaipurCard that)) return false;
         if (!super.equals(o)) return false;
-        JaipurCard that = (JaipurCard) o;
         return goodType == that.goodType;
     }
 

@@ -36,7 +36,7 @@ public class RootParameters extends AbstractParameters {
     public int woodlandSetupSupporters = 3;
     public int maxRounds = 20;  // local variable that potentially masks the super class variable
 
-    public RootParameters() {
+    public RootParameters(long seed) {
         super();
         setMaxRounds(maxRounds);  // ensures super variable is set to the same value
     }

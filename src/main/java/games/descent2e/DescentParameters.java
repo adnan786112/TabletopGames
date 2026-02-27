@@ -24,6 +24,10 @@ public class DescentParameters extends AbstractParameters {
     // can be used to define which heroes to play (e.g. for testing purposes)
     public List<String> heroesToBePlayed = Collections.emptyList();
 
+    public DescentParameters() {
+        super();
+    }
+
     public String getDataPath() {
         return dataPath;
     }

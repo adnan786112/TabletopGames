@@ -70,6 +70,10 @@ public class TMGameParameters extends AbstractParameters {
     int nPointsAwardFirst = 5;
     int nPointsAwardSecond = 2;
 
+    public TMGameParameters() {
+        super();
+    }
+
     @Override
     protected AbstractParameters _copy() {
         return new TMGameParameters();

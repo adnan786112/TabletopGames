@@ -46,9 +46,23 @@ public class TakeCards extends AbstractAction {
                 // Option C: Take ALL the camels.
 
                 // TODO 1: Increment player herds by the number of camels in the market
+                int camelsInMarket = jgs.getMarket().get(JaipurCard.GoodType.Camel).getValue();
+                jgs.getPlayerHerds().get(playerID).increment(camelsInMarket);
+
                 // TODO 1: Remove all camels from the market
-                // TODO 1: Refill market with cards from the draw deck, to recquried market size
+                jgs.getMarket().get(JaipurCard.GoodType.Camel).decrement(camelsInMarket);
+
+                // TODO 1: Refill market with cards from the draw deck, to required market size
                 // TODO 1: If the draw deck becomes empty when trying to draw a new card, set `triggerRoundEnd` boolean flag to true
+                for (int i = 0; i < camelsInMarket; i++) {
+                    if (jgs.getDrawDeck().getSize() > 0) {
+                        JaipurCard drawn = jgs.getDrawDeck().draw();
+                        jgs.getMarket().get(drawn.goodType).increment(1);
+                    } else {
+                        triggerRoundEnd = true;
+                        break;
+                    }
+                }
 
                 return true;
 
@@ -56,9 +70,19 @@ public class TakeCards extends AbstractAction {
                 // Option B: Take 1 single good
 
                 // TODO 2: Increment the number of cards the player has of this type (`goodType`) by 1
+                jgs.getPlayerHands().get(playerID).get(goodType).increment(1);
+
                 // TODO 2: Reduce the number of cards in the market of this type by 1
+                jgs.getMarket().get(goodType).decrement(1);
+
                 // TODO 2: Draw a new card from the draw deck (jgs.getDrawDeck().draw()) and increment the corresponding type in the market by 1
                 // TODO 2: If the draw deck becomes empty when trying to draw a new card, set `triggerRoundEnd` boolean flag to true
+                if (jgs.getDrawDeck().getSize() > 0) {
+                    JaipurCard drawn = jgs.getDrawDeck().draw();
+                    jgs.getMarket().get(drawn.goodType).increment(1);
+                } else {
+                    triggerRoundEnd = true;
+                }
 
                 return true;
             }
@@ -97,8 +121,7 @@ public class TakeCards extends AbstractAction {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof TakeCards)) return false;
-        TakeCards takeCards = (TakeCards) o;
+        if (!(o instanceof TakeCards takeCards)) return false;
         return playerID == takeCards.playerID && triggerRoundEnd == takeCards.triggerRoundEnd && Objects.equals(howManyPerTypeTakeFromMarket, takeCards.howManyPerTypeTakeFromMarket) && Objects.equals(howManyPerTypeGiveFromHand, takeCards.howManyPerTypeGiveFromHand);
     }
 

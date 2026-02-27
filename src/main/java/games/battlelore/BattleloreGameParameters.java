@@ -13,6 +13,7 @@ public class BattleloreGameParameters extends AbstractParameters {
     private int rangedRange = 5;
 
     public BattleloreGameParameters(String dataPath) {
+        super();
         this.dataPath = dataPath;
         setMaxRounds(100);
     }
